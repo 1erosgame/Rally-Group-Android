@@ -42,6 +42,12 @@ func _physics_process(delta: float) -> void:
         camera.look_at(global_position + Vector3(0, 1.0, 0), Vector3.UP)
 
 func _build_car() -> void:
+    var collision := CollisionShape3D.new()
+    var body_shape := BoxShape3D.new()
+    body_shape.size = Vector3(1.9, 1.2, 3.6)
+    collision.shape = body_shape
+    collision.position = Vector3(0, 0.5, 0)
+    add_child(collision)
     _add_box(Vector3(0, 0.45, 0), Vector3(1.9, 0.65, 3.6), Color(0.78, 0.08, 0.06))
     _add_box(Vector3(0, 0.95, -0.25), Vector3(1.45, 0.55, 1.65), Color(0.12, 0.15, 0.17))
     for x in [-1.0, 1.0]:
