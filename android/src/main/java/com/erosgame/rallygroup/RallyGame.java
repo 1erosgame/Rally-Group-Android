@@ -42,10 +42,10 @@ public class RallyGame extends ApplicationAdapter {
         environment.set(new ColorAttribute(ColorAttribute.AmbientLight, 0.72f, 0.70f, 0.64f, 1f));
         environment.add(new DirectionalLight().set(0.95f, 0.88f, 0.76f, -0.5f, -1f, -0.35f));
         ModelBuilder mb = new ModelBuilder();
-        ground = mb.createBox(220, 0.5f, 280, mat(new Color(0.39f,0.31f,0.22f)), VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
-        road = mb.createBox(11, 0.12f, 260, mat(new Color(0.56f,0.47f,0.35f)), VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
-        mountain = mb.createSphere(1,1,1,12,8,mat(new Color(0.43f,0.36f,0.29f)),VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
-        rock = mb.createBox(1.2f,0.6f,1.3f,mat(new Color(0.30f,0.27f,0.22f)),VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
+        ground = mb.createBox(220, 0.5f, 280, mat(new Color(0.39f,0.31f,0.22f,1f)), VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
+        road = mb.createBox(11, 0.12f, 260, mat(new Color(0.56f,0.47f,0.35f,1f)), VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
+        mountain = mb.createSphere(1,1,1,12,8,mat(new Color(0.43f,0.36f,0.29f,1f)),VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
+        rock = mb.createBox(1.2f,0.6f,1.3f,mat(new Color(0.30f,0.27f,0.22f,1f)),VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
         scenery.add(new ModelInstance(ground,0,-0.35f,-105));
         scenery.add(new ModelInstance(road,0,-0.02f,-105));
         for(int i=0;i<10;i++){
@@ -54,8 +54,8 @@ public class RallyGame extends ApplicationAdapter {
             ModelInstance b=new ModelInstance(mountain,45,10,z-8); b.transform.scale(27,18,38); scenery.add(b);
         }
         for(int i=0;i<35;i++) for(int side=-1;side<=1;side+=2) scenery.add(new ModelInstance(rock,side*(7.5f+(i%3)),0.05f,-i*6f-8));
-        carBody=mb.createBox(1.9f,0.62f,3.8f,mat(new Color(0.78f,0.045f,0.035f)),VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
-        cabin=mb.createBox(1.42f,0.62f,1.72f,mat(new Color(0.10f,0.14f,0.16f)),VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
+        carBody=mb.createBox(1.9f,0.62f,3.8f,mat(new Color(0.78f,0.045f,0.035f,1f)),VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
+        cabin=mb.createBox(1.42f,0.62f,1.72f,mat(new Color(0.10f,0.14f,0.16f,1f)),VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
         wheel=mb.createCylinder(0.72f,0.34f,0.72f,16,mat(Color.BLACK),VertexAttributes.Usage.Position|VertexAttributes.Usage.Normal);
         bodyInstance=new ModelInstance(carBody); cabinInstance=new ModelInstance(cabin);
         for(int i=0;i<4;i++) wheels.add(new ModelInstance(wheel));
