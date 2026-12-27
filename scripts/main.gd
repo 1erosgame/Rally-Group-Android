@@ -53,13 +53,13 @@ func _create_stage() -> void:
     _box("Gravel rally road", Vector3(0, -0.12, -65), Vector3(10, 0.2, 220), Color(0.55, 0.46, 0.34))
     _create_cordoba_mountains()
 
-    for side in [-1.0, 1.0]:
+    for side: float in [-1.0, 1.0]:
         for i in range(24):
-            var z := -i * 9.0
-            var x := side * (8.0 + sin(float(i) * 0.48) * 3.0)
-            _box("Roadside boulder", Vector3(x, -0.02, z - 8), Vector3(0.8, 0.45, 1.1), Color(0.34, 0.30, 0.24))
+            var z: float = -float(i) * 9.0
+            var x: float = side * (8.0 + sin(float(i) * 0.48) * 3.0)
+            _box("Roadside boulder", Vector3(x, -0.02, z - 8.0), Vector3(0.8, 0.45, 1.1), Color(0.34, 0.30, 0.24))
             if i % 2 == 0:
-                _scrub(Vector3(side * (14.0 + sin(float(i)) * 4.0), 0, z - 7))
+                _scrub(Vector3(side * (14.0 + sin(float(i)) * 4.0), 0, z - 7.0))
 
     _stage_sign(Vector3(-8.0, 0.0, -18.0), "CORDOBA")
     _stage_sign(Vector3(8.0, 0.0, -118.0), "EL CONDOR")
@@ -73,7 +73,7 @@ func _create_cordoba_mountains() -> void:
     mountain_mesh.radial_segments = 12
     mountain_mesh.rings = 6
     for i in range(9):
-        var z := -float(i) * 27.0 - 12.0
+        var z: float = -float(i) * 27.0 - 12.0
         var mountain := MeshInstance3D.new()
         mountain.mesh = mountain_mesh
         mountain.position = Vector3(-48.0 - float(i % 3) * 5.0, 9.0 + float(i % 3) * 2.0, z)
