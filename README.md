@@ -1,16 +1,16 @@
 # RALLY GROUP
 
-Proyecto de juego de rally 3D para Android, inspirado en simuladores de rally como DiRT Rally.
+Juego de rally 3D para Android desarrollado con Java, libGDX y OpenGL ES. No utiliza Godot.
 
 ## Primera etapa
-- Prototipo 3D jugable con una etapa de tierra.
-- Vehículo controlable con aceleración, frenado y dirección.
-- Cámara de seguimiento.
-- Controles táctiles y soporte para distintas relaciones de pantalla.
-- Preparación de compilación Android mediante GitHub Actions.
+- Córdoba – El Cóndor, camino de ripio y paisaje serrano.
+- Auto provisional inspirado en el Peugeot 206 WRC.
+- Cámara de seguimiento, HUD y controles táctiles.
 
-## Estado
-Prototipo inicial en desarrollo. La física, los vehículos, las etapas y el copiloto se irán ampliando por iteraciones. Esta primera base no representa todavía un simulador terminado.
+## Próximas etapas
+San Juan, con caminos áridos, cerros rojizos y tramos de ripio; luego otras regiones argentinas. Se ampliarán las físicas, las cámaras, el modelo del vehículo y el copiloto en español.
 
-## Motor
-Godot 4. Proyecto Android; el APK se generará mediante GitHub Actions cuando la exportación esté configurada y verificada.
+## Compilación
+El APK se genera con Gradle y GitHub Actions. No hace falta instalar herramientas de desarrollo en el teléfono.
+
+El primer prototipo es una base jugable inicial, no un simulador terminado.
