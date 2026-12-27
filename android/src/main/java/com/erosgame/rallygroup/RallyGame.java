@@ -33,9 +33,21 @@ public class RallyGame extends ApplicationAdapter {
     private ModelInstance bodyInstance, cabinInstance;
     private final Array<ModelInstance> wheels = new Array<>();
     private boolean gas, brake, left, right;
+    private String startupError;
 
     @Override public void create() {
-        modelBatch = new ModelBatch(); hudBatch = new SpriteBatch(); font = new BitmapFont();
+        hudBatch = new SpriteBatch();
+        font = new BitmapFont();
+        try {
+            createScene();
+        } catch (Throwable t) {
+            startupError = t.getClass().getSimpleName() + ": " + String.valueOf(t.getMessage());
+            Gdx.app.error("RALLY GROUP", "Falló el inicio de la escena 3D", t);
+        }
+    }
+
+    private void createScene() {
+        modelBatch = new ModelBatch();
         camera = new PerspectiveCamera(67, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         camera.near = 0.1f; camera.far = 500f;
         environment = new Environment();
@@ -62,6 +74,19 @@ public class RallyGame extends ApplicationAdapter {
     }
     private com.badlogic.gdx.graphics.g3d.Material mat(Color c){ return new com.badlogic.gdx.graphics.g3d.Material(ColorAttribute.createDiffuse(c)); }
     @Override public void render() {
+        if (startupError != null) {
+            Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+            Gdx.gl.glClearColor(0.06f, 0.06f, 0.07f, 1f);
+            Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+            hudBatch.begin();
+            font.setColor(Color.WHITE);
+            font.getData().setScale(1.1f);
+            font.draw(hudBatch, "RALLY GROUP - ERROR DE INICIO", 24, Gdx.graphics.getHeight() - 35);
+            font.getData().setScale(0.8f);
+            font.draw(hudBatch, startupError, 24, Gdx.graphics.getHeight() - 75, Gdx.graphics.getWidth() - 48, 1, true);
+            hudBatch.end();
+            return;
+        }
         float dt=Math.min(Gdx.graphics.getDeltaTime(),0.04f); readControls();
         if(gas) speed=Math.min(34f,speed+17f*dt); else if(brake) speed=Math.max(-8f,speed-27f*dt); else speed=MathUtils.lerp(speed,0,2.0f*dt);
         steer=MathUtils.lerp(steer,(right?1:0)-(left?1:0),Math.min(1,5f*dt));
