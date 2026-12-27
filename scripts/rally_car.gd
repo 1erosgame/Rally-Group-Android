@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
         speed = move_toward(speed, 0.0, DRAG * delta)
 
     steering = move_toward(steering, steer_input, 4.0 * delta)
-    var steering_effect := clamp(absf(speed) / 8.0, 0.0, 1.0)
+    var steering_effect: float = clampf(absf(speed) / 8.0, 0.0, 1.0)
     rotate_y(-steering * STEERING_RATE * steering_effect * delta)
     velocity = -global_transform.basis.z * speed
     velocity.y -= 18.0 * delta
