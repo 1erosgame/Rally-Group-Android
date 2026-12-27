@@ -50,8 +50,8 @@ func _build_car() -> void:
     add_child(collision)
     _add_box(Vector3(0, 0.45, 0), Vector3(1.9, 0.65, 3.6), Color(0.78, 0.08, 0.06))
     _add_box(Vector3(0, 0.95, -0.25), Vector3(1.45, 0.55, 1.65), Color(0.12, 0.15, 0.17))
-    for x in [-1.0, 1.0]:
-        for z in [-1.15, 1.15]:
+    for x: float in [-1.0, 1.0]:
+        for z: float in [-1.15, 1.15]:
             var wheel := _add_box(Vector3(x, 0.05, z), Vector3(0.38, 0.72, 0.82), Color(0.035, 0.035, 0.035))
             wheel.rotation.z = PI / 2.0
 
