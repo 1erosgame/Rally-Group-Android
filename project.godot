@@ -1,5 +1,5 @@
 ; Engine configuration file.
-; RALLY GROUP - Android rally prototype
+; RALLY GROUP - Argentine rally prototype
 
 config_version=5
 
@@ -7,12 +7,12 @@ config_version=5
 config/name="RALLY GROUP"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
-config/description="3D rally driving prototype for Android"
+config/description="3D rally driving prototype inspired by Argentine rally stages"
 
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/handheld/orientation=1
+window/handheld/orientation=0
 window/stretch/mode="canvas_items"
 
 [rendering]
