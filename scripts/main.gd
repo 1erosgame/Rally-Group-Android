@@ -3,10 +3,16 @@ extends Node3D
 const CarController = preload("res://scripts/rally_car.gd")
 
 func _ready() -> void:
+    _setup_input()
     _create_environment()
     _create_stage()
     _create_car()
     _create_hud()
+
+func _setup_input() -> void:
+    for action in ["accelerate", "brake", "steer_left", "steer_right"]:
+        if not InputMap.has_action(action):
+            InputMap.add_action(action)
 
 func _create_environment() -> void:
     var world := WorldEnvironment.new()
@@ -27,6 +33,14 @@ func _create_environment() -> void:
     add_child(sun)
 
 func _create_stage() -> void:
+    var ground_body := StaticBody3D.new()
+    ground_body.position = Vector3(0, -0.7, -65)
+    var ground_shape := CollisionShape3D.new()
+    var ground_box := BoxShape3D.new()
+    ground_box.size = Vector3(150, 1, 220)
+    ground_shape.shape = ground_box
+    ground_body.add_child(ground_shape)
+    add_child(ground_body)
     _box("Terrain", Vector3(0, -0.7, -65), Vector3(150, 1, 220), Color(0.36, 0.29, 0.2))
     _box("Road", Vector3(0, -0.12, -65), Vector3(10, 0.2, 220), Color(0.48, 0.39, 0.28))
 
@@ -86,19 +100,19 @@ func _create_hud() -> void:
     hint.add_theme_color_override("font_color", Color(0.95, 0.95, 0.9))
     layer.add_child(hint)
 
-    _add_touch_button(layer, "◀", Vector2(25, -105), "steer_left")
-    _add_touch_button(layer, "▶", Vector2(115, -105), "steer_right")
-    _add_touch_button(layer, "FRENO", Vector2(-205, -105), "brake")
-    _add_touch_button(layer, "GAS", Vector2(-105, -105), "accelerate")
+    var screen := get_viewport().get_visible_rect().size
+    _add_touch_button(layer, "◀", Vector2(28, screen.y - 108), "steer_left")
+    _add_touch_button(layer, "▶", Vector2(118, screen.y - 108), "steer_right")
+    _add_touch_button(layer, "FRENO", Vector2(screen.x - 200, screen.y - 108), "brake")
+    _add_touch_button(layer, "GAS", Vector2(screen.x - 105, screen.y - 108), "accelerate")
 
-func _add_touch_button(layer: CanvasLayer, caption: String, offset: Vector2, action: String) -> void:
+func _add_touch_button(layer: CanvasLayer, caption: String, pos: Vector2, action: String) -> void:
     var button := TouchScreenButton.new()
     button.action = action
-    button.position = Vector2(0, 0)
     var shape := RectangleShape2D.new()
     shape.size = Vector2(78, 78)
     button.shape = shape
-    button.position = Vector2(25, 0) + offset
+    button.position = pos
     button.visibility_mode = TouchScreenButton.VISIBILITY_ALWAYS
     layer.add_child(button)
 
