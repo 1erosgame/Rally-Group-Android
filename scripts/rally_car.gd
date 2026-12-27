@@ -16,9 +16,9 @@ func _ready() -> void:
     _build_camera()
 
 func _physics_process(delta: float) -> void:
-    var throttle := Input.get_action_strength("accelerate")
-    var brake := Input.get_action_strength("brake")
-    var steer_input := Input.get_action_strength("steer_right") - Input.get_action_strength("steer_left")
+    var throttle: float = Input.get_action_strength("accelerate")
+    var brake: float = Input.get_action_strength("brake")
+    var steer_input: float = Input.get_action_strength("steer_right") - Input.get_action_strength("steer_left")
 
     if throttle > 0.0:
         speed = move_toward(speed, MAX_SPEED, ACCELERATION * throttle * delta)
