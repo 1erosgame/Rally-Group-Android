@@ -125,6 +125,6 @@ public class RallyGame extends ApplicationAdapter {
         font.setColor(Color.WHITE); font.draw(hudBatch,"◀ IZQ       DER ▶",25,58); font.draw(hudBatch,"FRENO",Gdx.graphics.getWidth()-185,58); font.draw(hudBatch,"GAS",Gdx.graphics.getWidth()-95,58);
         font.getData().setScale(1.2f); font.draw(hudBatch,String.format(java.util.Locale.US,"%.0f km/h",Math.abs(speed)*3.6f),Gdx.graphics.getWidth()-150,Gdx.graphics.getHeight()-24); hudBatch.end();
     }
-    @Override public void resize(int width,int height){ camera.viewportWidth=width; camera.viewportHeight=height; camera.update(); }
+    @Override public void resize(int width,int height){ if(camera!=null){ camera.viewportWidth=width; camera.viewportHeight=height; camera.update(); } }
     @Override public void dispose(){ modelBatch.dispose(); hudBatch.dispose(); font.dispose(); carBody.dispose(); cabin.dispose(); wheel.dispose(); ground.dispose(); road.dispose(); mountain.dispose(); rock.dispose(); }
 }
