@@ -35,7 +35,7 @@ jobs:
           use-dotnet: false
           include-templates: true
 
-      - name: Configure Godot Android paths
+      - name: Configure and verify Android export environment
         run: |
           mkdir -p "$HOME/.config/godot"
           cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
@@ -44,11 +44,25 @@ jobs:
           export/android/android_sdk_path = "$ANDROID_HOME"
           export/android/java_sdk_path = "$JAVA_HOME"
           EOF
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "JAVA_HOME=$JAVA_HOME"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          test -d "$ANDROID_HOME/platforms/android-34"
+          test -d "$ANDROID_HOME/build-tools/34.0.0"
+          test -d "$ANDROID_HOME/ndk/23.2.8568313"
+          java -version
+          cat "$HOME/.config/godot/editor_settings-4.tres"
 
-      - name: Export Android APK
+      - name: Import project and print Godot diagnostics
         run: |
-          godot --headless --path . --editor --quit
-          godot --headless --path . --export-debug "Android" RallyGroup.apk
+          set -o pipefail
+          godot --headless --path . --editor --quit --verbose 2>&1 | tee godot-import.log
+
+      - name: Export Android APK with diagnostics
+        run: |
+          set -o pipefail
+          godot --headless --path . --export-debug "Android" RallyGroup.apk --verbose 2>&1 | tee godot-export.log
+          test -s RallyGroup.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
